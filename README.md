@@ -1,16 +1,80 @@
-# React + Vite
+🔐 Authentication Setup (Supabase)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A complete authentication system built using Supabase, providing secure and modern user authentication flows including email/password login, Google OAuth, password recovery, and user account management.
 
-Currently, two official plugins are available:
+🚀 Features : 
+Sign Up with Email & Password
+Sign In with Email & Password
+Google OAuth Authentication
+Forgot Password (Password Reset via Email)
+Update Password
+Secure session handling with Supabase Auth
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🛠️ Tech Stack : 
+Frontend: React JS and Tailwind CSS.
+Backend/Auth: Supabase
+Authentication: Supabase Auth (JWT-based)
 
-## React Compiler
+Setup & Installation : 
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1 : Clone the Repository
+git clone https://github.com/Habib277672/Authentication-Setup.git
+cd Authentication-Setup
 
-## Expanding the ESLint configuration
+2 : Setup Supabase Project
+Go to https://supabase.com/
+Create a new project
+Navigate to:
+Project Settings → API
+Copy:
+SUPABASE_URL
+SUPABASE_ANON_KEY
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+3 : Configure Environment
+
+In your JavaScript file, replace with your credentials:
+
+const supabaseUrl = "YOUR_SUPABASE_URL";
+const supabaseKey = "YOUR_SUPABASE_ANON_KEY";
+
+const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+4 : Enable Google OAuth
+Go to Supabase Dashboard
+Navigate to Authentication → Providers → Google
+Enable Google provider
+Add your Google Client ID & Secret
+
+Set redirect URL:
+http://localhost:3000/
+
+🔄 Authentication Flow
+🧾 Sign Up
+User registers using email & password
+Supabase handles user creation
+
+🔑 Sign In
+User logs in using credentials
+Session is created using JWT
+
+🌐 Google OAuth
+User logs in via Google
+Supabase manages OAuth flow
+
+🔁 Forgot Password
+User requests password reset
+Email with reset link is sent
+
+🔄 Update Password
+User updates password via reset link
+
+🤝 Contributing
+Contributions are welcome! Feel free to fork the repo and submit a pull request.
+
+📄 License
+This project is open-source and available under the MIT License.
+
+👨‍💻 Author
+Habib Ur Rehman
+Frontend Developer | Helping brands & freelancers grow online 🚀
